@@ -1,0 +1,50 @@
+name: Publish portfolio
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-production
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - name: Build bilingual Pages site
+        run: |
+          npm run build:pages
+          echo "$GITHUB_SHA" > client/dist/revision.txt
+      - name: Install Cloudflare CLI
+        run: npm install --prefix "$RUNNER_TEMP/cloudflare" --no-audit --no-fund wrangler@4.176.0
+      - name: Deploy to walidcharoune.pages.dev
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          "$RUNNER_TEMP/cloudflare/node_modules/.bin/wrangler" pages deploy client/dist \
+            --project-name walidcharoune --branch main --commit-hash "$GITHUB_SHA"
+      - name: Verify the live revision
+        run: |
+          for attempt in {1..24}; do
+            if [ "$(curl -fsS --max-time 8 "https://walidcharoune.pages.dev/revision.txt?commit=$GITHUB_SHA")" = "$GITHUB_SHA" ]; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "The production URL did not return the expected commit."
+          exit 1

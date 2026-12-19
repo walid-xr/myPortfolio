@@ -86,7 +86,7 @@ docker compose up --build
 
 Open [the containerized site](http://localhost:8080/fr). nginx serves the build and proxies API requests. Only the web port is published. The `messages` volume persists when you run `docker compose down`. Use the internal MongoDB service for local testing. Use an authenticated, backed-up database for production.
 
-For live editing with Compose 2.24.4 or newer use `docker compose -f compose.yaml -f compose.dev.yaml up --build`. The override mounts sources and exposes Vite on 5173. Stop the regular development processes first. CI installs locked dependencies, runs lint and tests, builds the frontend, probes Express, validates Compose and builds and smoke-tests the containers. CI does not deploy.
+For live editing with Compose 2.24.4 or newer use `docker compose -f compose.yaml -f compose.dev.yaml up --build`. The override mounts sources and exposes Vite on 5173. Stop the regular development processes first. The Verify portfolio workflow installs locked dependencies, runs lint and tests, builds the frontend, probes Express, validates Compose and builds and smoke-tests the containers.
 
 ## Customization
 
@@ -107,7 +107,9 @@ For live editing with Compose 2.24.4 or newer use `docker compose -f compose.yam
 
 ### Live site on Cloudflare Pages
 
-Run `npm run build:pages` from the repository root. In Cloudflare Pages, open `walidcharoune`, create a production deployment and upload the generated `client/dist` folder. Only upload the build output. The [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/) project requires a new deployment after source changes.
+Every push to `main`, including edits on GitHub and merged pull requests, triggers [Publish portfolio](https://github.com/walid-xr/myPortfolio/actions/workflows/pages.yml). GitHub Actions runs lint, tests and `npm run build:pages`, then deploys `client/dist` to the existing Cloudflare Pages project with Wrangler. The final step checks that [the live revision](https://walidcharoune.pages.dev/revision.txt) matches the commit. Other branches and pull requests run checks only.
+
+The deployment step reads `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` from GitHub Actions repository secrets. The token needs Cloudflare Pages Edit permission on the hosting account. Keep both values out of the repository and client environment. See [Cloudflare’s CI guide](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/) for setup.
 
 The Pages build generates localized HTML, canonical links and a sitemap for [walidcharoune.pages.dev](https://walidcharoune.pages.dev/). A Pages Worker serves the selected public repositories at [the GitHub endpoint](https://walidcharoune.pages.dev/api/github). When the Worker returns a saved snapshot, the browser checks the public GitHub API for updated statistics. The contact form opens a draft for the visitor to send in their email app. This deployment stores no form submissions and needs no SMTP or database credentials.
 
