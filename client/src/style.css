@@ -297,14 +297,26 @@ button:hover,
   color: var(--lime);
 }
 .hero {
+  --hero-min-height: 720px;
   min-height: 100svh;
   position: relative;
   isolation: isolate;
   overflow: hidden;
   background: var(--ink);
 }
+@media (min-width: 721px) {
+  .hero-scroll .hero {
+    position: sticky;
+    top: min(0px, (100svh - var(--hero-min-height)) / 2);
+  }
+  .hero-scroll::after {
+    content: '';
+    display: block;
+    height: var(--hero-hold, 52svh);
+  }
+}
 .hero-frame {
-  min-height: max(100svh, 720px);
+  min-height: max(100svh, var(--hero-min-height));
   position: relative;
   display: flex;
   align-items: center;
@@ -549,8 +561,8 @@ h4 {
   .hero p {
     max-width: 25em;
   }
-  .hero-frame {
-    min-height: max(100svh, 680px);
+  .hero {
+    --hero-min-height: 680px;
   }
 }
 @media (max-width: 940px) {

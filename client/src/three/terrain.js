@@ -76,6 +76,7 @@ export const particlesVertex =
  attribute vec3 target;
  attribute float salt;
  uniform float ratio, intro;
+ uniform vec2 markFrame;
  varying float intensity;
  void main(){
    vec3 point=dune(position.xy,position.z);
@@ -84,15 +85,19 @@ export const particlesVertex =
    point.y+=intro*salt*.48;
    float angle=.33*sin(time*.4)+aim.x*.39;
    mat2 spin=mat2(cos(angle),sin(angle),-sin(angle),cos(angle));
-   vec3 mark=target*min(.94,aspect*.45);
+   // Gather in camera space, in front of even the nearest dune.
+   point=(modelViewMatrix*vec4(point,1.)).xyz;
+   vec3 mark=target*min(.94,aspect*markFrame.y);
    mark.xz=spin*mark.xz;
-   mark.x+=aspect*.22;
    mark.y+=.018*sin(time*.7)-.022;
+   mark*=.5;
+   mark.z-=1.;
+   mark.x+=(markFrame.x-.5)*aspect*(-mark.z*.5);
    float amount=smoothstep(.0,.8,gather-salt*.18);
-   point=mix(point,vec3(mark.xy*.8,mark.z+.40),amount);
+   point=mix(point,mark,amount);
    point.y+=sin(amount*3.14159)*sin(salt*42.)*.28;
    intensity=.35+salt*.6+.12*sin(time*2.+salt*120.);
-   gl_Position=projectionMatrix*modelViewMatrix*vec4(point,1.);
+   gl_Position=projectionMatrix*vec4(point,1.);
    gl_PointSize=ratio*(1.+salt*salt*1.42+amount*.58);
  }`
 export const particlesFragment = `

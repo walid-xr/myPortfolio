@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { ArrowUpRight, ArrowDown, MapPin, Pause, Play } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { gsap } from 'gsap'
 import { CV, Socials } from '../components/Controls'
-import Graphics from '../components/Graphics'
+import Graphics, { supportsGL } from '../components/Graphics'
 import { profile } from '../config/profile'
 
 function Sound() {
@@ -56,7 +56,28 @@ function Sound() {
   )
 }
 
-export default function Hero({ paused, setPaused, reduced }) {
+export default function Hero(props) {
+  const home = useRef()
+  const animated = !props.reduced && supportsGL()
+  useLayoutEffect(() => {
+    const section = home.current
+    const scene = section.firstElementChild
+    // On pause keep only the sticky distance already travelled, so the controls stay put.
+    if (props.paused) {
+      const used = scene.getBoundingClientRect().top - section.getBoundingClientRect().top
+      section.style.setProperty('--hero-hold', used + 'px')
+    } else {
+      section.style.removeProperty('--hero-hold')
+    }
+  }, [props.paused])
+  return (
+    <section id="home" className={animated ? 'hero-scroll' : undefined} ref={home}>
+      <HeroScene {...props} />
+    </section>
+  )
+}
+
+function HeroScene({ paused, setPaused, reduced }) {
   const { t, i18n } = useTranslation()
   const [role, rotate] = useState(0),
     [mark, morph] = useState(false)
@@ -92,7 +113,7 @@ export default function Hero({ paused, setPaused, reduced }) {
     minute: '2-digit',
   })
   return (
-    <section id="home" className="hero">
+    <div className="hero">
       <div className={'panorama ' + (mark ? 'show-mark' : '')}>
         {!reduced && <Graphics transform={mark} paused={paused} />}
         {!reduced && !paused && (
@@ -168,6 +189,6 @@ export default function Hero({ paused, setPaused, reduced }) {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   )
 }

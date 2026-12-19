@@ -34,6 +34,7 @@ function Field({ small, transform, onReady, enabled }) {
       aim: { value: new Vector2() },
       time: { value: 0 },
       aspect: { value: 1 },
+      markFrame: { value: new Vector2() },
       progress: { value: 0 },
       gather: { value: 0 },
       ratio: { value: 1 },
@@ -56,7 +57,7 @@ function Field({ small, transform, onReady, enabled }) {
     const st = ScrollTrigger.create({
       trigger: '#home',
       start: 'top top',
-      end: 'bottom top',
+      end: 'top -100%',
       onUpdate: (self) => (scroll.current = self.progress),
     })
     return () => {
@@ -75,11 +76,15 @@ function Field({ small, transform, onReady, enabled }) {
     v.time.value += dt
     v.intro.value = Math.max(0, v.intro.value - dt * 1.28)
     v.aspect.value = size.width / size.height
+    // Horizontal center and width within the panorama, which is cropped on smaller screens.
+    if (innerWidth <= 720) v.markFrame.value.set(0.67, 0.45)
+    else if (innerWidth <= 940) v.markFrame.value.set(0.77, 0.34)
+    else v.markFrame.value.set(0.72, 0.45)
     v.aim.value.lerp(mouse.current, 1 - Math.exp(-3 * dt))
     v.ratio.value = gl.getPixelRatio()
     v.progress.value += (scroll.current - v.progress.value) * (1 - Math.exp(-9 * dt))
     const progress = v.progress.value
-    const destination = transform ? 1 : Math.max(0, Math.min(1, (progress - 0.035) * 3.6))
+    const destination = transform ? 1 : Math.max(0, Math.min(1, (progress - 0.02) * 4))
     v.gather.value += (destination - v.gather.value) * (1 - Math.exp(-6 * dt))
     gl.domElement.style.backgroundColor = 'rgba(8,8,8,' + v.gather.value * 0.96 + ')'
     camera.position.set(

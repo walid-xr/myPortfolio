@@ -2,7 +2,7 @@ import { Component, lazy, Suspense, useRef, useEffect, useState } from 'react'
 const Desert = lazy(() => import('../three/Desert'))
 const Orbit = lazy(() => import('../three/Orbit'))
 let available
-function supportsGL() {
+export function supportsGL() {
   if (available !== undefined) return available
   try {
     const gl = document.createElement('canvas').getContext('webgl2')
