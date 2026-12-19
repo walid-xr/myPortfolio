@@ -1,0 +1,16 @@
+services:
+  server:
+    build:
+      target: dev
+    volumes:
+      - ./server:/app/server:ro
+  client:
+    build:
+      target: dev
+    volumes:
+      - ./client/src:/app/client/src:ro
+      - ./client/public:/app/client/public:ro
+    ports: !override
+      - "5173:5173"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:5173/fr"]

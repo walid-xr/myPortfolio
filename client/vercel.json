@@ -1,0 +1,9 @@
+{
+ "trailingSlash":false,
+ "rewrites":[
+   {"source":"/fr/projects/:slug","destination":"/fr/projects/:slug/index.html"},
+   {"source":"/en/projects/:slug","destination":"/en/projects/:slug/index.html"},
+   {"source":"/fr","destination":"/fr/index.html"},
+   {"source":"/en","destination":"/en/index.html"}
+ ]
+}

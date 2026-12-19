@@ -1,0 +1,236 @@
+{
+  "title": "Walid Charoune | Full Stack MERN & Flutter Developer",
+  "description": "Full stack and mobile developer in {{city}}, Morocco. Explore my work with React, Node.js, Flutter, n8n and Gemini.",
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "expertise": "Expertise",
+    "projects": "Projects",
+    "experience": "Experience",
+    "contact": "Contact"
+  },
+  "skip": "Skip to content",
+  "menu": "Menu",
+  "close": "Close",
+  "language": "Language",
+  "download": "Download my CV",
+  "choose": "Choose CV language",
+  "init": "Loading assets",
+  "hello": "Hello, I’m",
+  "roles": [
+    "Full Stack Developer",
+    "MERN Stack Developer",
+    "Flutter Developer",
+    "AI Agent Developer",
+    "Creative Developer"
+  ],
+  "intro": "I build web applications, mobile experiences, APIs and AI agents that turn ideas into practical solutions.",
+  "explore": "Explore my work",
+  "country": "Morocco",
+  "scroll": "Scroll",
+  "sound": "Sound",
+  "on": "on",
+  "off": "off",
+  "pause": "Pause animations",
+  "play": "Resume animations",
+  "morph": "Transform dunes into the WC monogram",
+  "reset": "Return to the dunes",
+  "about": "From {{city}} to the digital world",
+  "bio": [
+    "I’m Walid Charoune, a web and mobile developer based in {{city}}, Morocco.",
+    "Studying software design at EST taught me to start with what people need. These days I work across the MERN stack, from the interface to the API and database.",
+    "I helped build Monasebty, a Flutter app for couples planning their wedding in Laâyoune. I’m also exploring AI agents and workflow automation with n8n."
+  ],
+  "languages": "Arabic · native / French · intermediate / English · advanced",
+  "expertise": "What I can do",
+  "service": [
+    [
+      "Frontend development",
+      "I build accessible, interactive interfaces that adapt to different screens."
+    ],
+    ["Backend development", "I build REST APIs, authentication systems and server-side business logic."],
+    [
+      "MERN stack development",
+      "I develop complete web applications from the data model to the React interface."
+    ],
+    [
+      "Mobile development",
+      "I build cross-platform applications with Flutter and Dart, connected to REST APIs."
+    ],
+    ["AI agent development", "I integrate language models into agents and automated workflows."],
+    [
+      "Software design",
+      "I break software into reusable modules and give each component a clear responsibility."
+    ],
+    ["Database management", "I model and query relational and document databases."],
+    ["DevOps and automation", "I set up development environments, containers and automated deployments."]
+  ],
+  "skills": "My toolkit",
+  "categories": [
+    "Frontend",
+    "Backend",
+    "Mobile",
+    "Databases",
+    "AI and automation",
+    "Programming",
+    "Software engineering",
+    "Tools and DevOps"
+  ],
+  "terms": {
+    "agents": "AI agent development",
+    "automation": "Workflow automation",
+    "integration": "API integration",
+    "patterns": "Design patterns",
+    "oop": "Object-oriented programming",
+    "mvc": "MVC architecture",
+    "problem": "Problem solving",
+    "modular": "Modular architecture",
+    "clean": "Clean code",
+    "REST APIs": "REST APIs"
+  },
+  "explain": [
+    [
+      "Structure web content.",
+      "Adapt layouts to different screens.",
+      "Add interactions in the browser.",
+      "Compose reusable interface components.",
+      "Lay out content with a responsive grid.",
+      "Run a local server and build the frontend."
+    ],
+    [
+      "Run JavaScript on the server.",
+      "Define API routes and middleware.",
+      "Connect client and server over HTTP.",
+      "Verify identity on incoming requests."
+    ],
+    ["Build cross-platform mobile interfaces.", "Describe Flutter widgets and application behavior."],
+    [
+      "Store flexible documents.",
+      "Relate users, assignments and submissions in tables.",
+      "Manage and query relational data."
+    ],
+    [
+      "Build agents that use tools to complete tasks.",
+      "Send answers to a language model for assisted review.",
+      "Connect services in a visual workflow.",
+      "Trigger actions when an event occurs.",
+      "Connect applications to third-party services."
+    ],
+    [
+      "Write browser interactions and server logic.",
+      "Automate tasks with scripts.",
+      "Work with data structures and memory.",
+      "Write typed applications for Flutter."
+    ],
+    [
+      "Reuse solutions to recurring design problems.",
+      "Describe relationships between objects and actors.",
+      "Group data and behavior into objects.",
+      "Separate data, views and controllers.",
+      "Break problems down and verify each step."
+    ],
+    [
+      "Isolate an application and its dependencies.",
+      "Run multiple services together locally.",
+      "Track changes to source code.",
+      "Collaborate through repositories and pull requests.",
+      "Automate builds and deployment.",
+      "Write and debug code.",
+      "Test HTTP requests to an API."
+    ]
+  ],
+  "related": "Related project",
+  "projects": "Selected projects",
+  "more": "Explore project",
+  "source": "Source code",
+  "all": "All projects",
+  "next": "Next project",
+  "android": "Android demo",
+  "video": "Video walkthrough",
+  "live": "Live demo",
+  "overview": "Overview",
+  "problem": "The problem",
+  "solution": "The solution",
+  "contribution": "My contribution",
+  "architecture": "Architecture",
+  "features": "Features",
+  "images": "Screenshots",
+  "zoom": "Enlarge screenshot",
+  "previous": "Previous image",
+  "following": "Next image",
+  "work": [
+    {
+      "type": "Mobile app · Team project",
+      "description": "A wedding planner for Laâyoune. Couples compare venues, choose a menu and estimate their budget in Moroccan dirhams in Arabic or English.",
+      "problem": "The cost of a wedding depends on the venue, the guest list and the menu. A last-minute change means recalculating the budget.",
+      "solution": "The guest count filters suitable venues and updates catering costs. Couples can review an itemized bill before simulating a payment.",
+      "contribution": "I worked with a team to design and develop this bilingual Flutter app. This edition builds on the shared Monassebty project.",
+      "architecture": "Flutter adjusts the layout for right-to-left reading. The demo stores selections on the device and simulates bookings and payments.",
+      "features": ["Arabic and English", "Venue comparison", "Moroccan menus", "Itemized budget in MAD"],
+      "captions": ["Arabic menu selection · Android demo and bilingual walkthrough"]
+    },
+    {
+      "type": "Web app and AI · Two-person project",
+      "description": "A platform where teachers create assignments and review Gemini’s analysis before sharing feedback with students.",
+      "problem": "Teachers need to follow both online answers and PDF submissions, then provide feedback to each student.",
+      "solution": "Separate dashboards organize assignments, submissions and feedback. Teachers check AI suggestions and decide the final grade.",
+      "contribution": "I co-developed this graduation project with a teammate, from homework submission to the assisted review process.",
+      "architecture": "React and Bootstrap connect to an Express API on Node.js. MySQL stores submissions. An n8n webhook calls Gemini. AI estimates cannot establish misconduct.",
+      "features": [
+        "Role-based access with JWT",
+        "Questions and PDF uploads",
+        "AI-assisted analysis",
+        "Feedback history"
+      ],
+      "captions": ["Teacher dashboard · demo data", "Assignment creation · demo data", "Sign-in screen"]
+    },
+    {
+      "type": "Frontend · Continuous integration",
+      "description": "An electronics storefront built with React and Vite for a CI/CD exercise, with automated build checks and deployment to GitHub Pages.",
+      "problem": "How can we verify changes before merging them and publish the latest version without manual steps?",
+      "solution": "Two GitHub Actions workflows check changes and publish the production build whenever the main branch updates.",
+      "contribution": "I configured build checks on pull requests and deployment of the application to GitHub Pages.",
+      "architecture": "React components manage the catalog and local cart. Vite adjusts asset paths to the GitHub repository. Checkout is simulated.",
+      "features": ["Category filters", "Local cart", "Automated builds", "Continuous deployment"],
+      "captions": ["Demo storefront homepage"]
+    }
+  ],
+  "experience": "My journey",
+  "support": "IT Support Intern",
+  "it": "IT Department Intern",
+  "dut": "DUT in Software Design and Development",
+  "tasks": "Set up Windows workstations, Ethernet connections and network printers. Maintained Datalogic Memor 10 handhelds, updated inventory and provided technical support.",
+  "repos": "public repositories",
+  "snapshot": "Last available snapshot",
+  "updated": "Updated",
+  "stars": "stars",
+  "contact": "Let’s build something together",
+  "fields": {
+    "name": "Full name",
+    "email": "Email address",
+    "subject": "Subject",
+    "message": "Message"
+  },
+  "send": "Send message",
+  "openEmail": "Open email app",
+  "sending": "Sending…",
+  "direct": "Send an email",
+  "status": {
+    "draft": "Send the draft from your email app. If it didn’t open, email me at",
+    "invalid": "Please check the highlighted fields.",
+    "unavailable": "The form is unavailable. Please contact me by email.",
+    "stored": "Your message was saved, but the notification failed. You can also email me directly.",
+    "sent": "Thank you, your message was sent.",
+    "limited": "Too many requests. Please try again later or email me directly.",
+    "large": "This message is too long.",
+    "failed": "Delivery could not be confirmed. You can email me directly."
+  },
+  "errors": {
+    "name": "Enter your name (2–90 characters).",
+    "email": "Enter a valid email address.",
+    "subject": "Enter a subject (3–140 characters).",
+    "message": "Write a message of 10–4,000 characters."
+  },
+  "top": "Back to top",
+  "missing": "Page not found"
+}

@@ -1,0 +1,262 @@
+{
+  "title": "Walid Charoune | Développeur Full Stack MERN et Flutter au Maroc",
+  "description": "Développeur web et mobile à {{city}}, au Maroc. Découvrez mes projets en React, Node.js, Flutter et automatisation avec n8n et Gemini.",
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "expertise": "Expertise",
+    "projects": "Projets",
+    "experience": "Parcours",
+    "contact": "Contact"
+  },
+  "skip": "Aller au contenu",
+  "menu": "Menu",
+  "close": "Fermer",
+  "language": "Langue",
+  "download": "Télécharger mon CV",
+  "choose": "Choisir la langue du CV",
+  "init": "Chargement",
+  "hello": "Bonjour, je suis",
+  "roles": [
+    "Développeur Full Stack",
+    "Développeur MERN",
+    "Développeur Flutter",
+    "Développeur d’agents IA",
+    "Développeur créatif"
+  ],
+  "intro": "Je développe des applications web et mobiles, des API et des agents IA pour transformer des idées en solutions concrètes.",
+  "explore": "Voir mes projets",
+  "country": "Maroc",
+  "scroll": "Défiler",
+  "sound": "Son",
+  "on": "activé",
+  "off": "coupé",
+  "pause": "Mettre les animations en pause",
+  "play": "Relancer les animations",
+  "morph": "Transformer les dunes en monogramme WC",
+  "reset": "Revenir aux dunes",
+  "about": "De {{city}} au monde numérique",
+  "bio": [
+    "Je m’appelle Walid Charoune. Je suis développeur web et mobile à {{city}}, au Maroc.",
+    "À l’EST, j’ai appris à concevoir un logiciel en partant des besoins de ses utilisateurs. Aujourd’hui, je passe de l’interface à l’API, puis à la base de données avec la stack MERN.",
+    "Avec mon équipe, j’ai développé Monasebty, une application Flutter qui aide les couples à organiser leur mariage à Laâyoune. J’explore aussi les agents IA et l’automatisation avec n8n."
+  ],
+  "languages": "Arabe · langue maternelle / Français · intermédiaire / Anglais · avancé",
+  "expertise": "Ce que je peux faire",
+  "service": [
+    [
+      "Développement frontend",
+      "Je crée des interfaces accessibles, réactives et adaptées à tous les écrans."
+    ],
+    [
+      "Développement backend",
+      "Je conçois des API REST, des systèmes d’authentification et la logique métier côté serveur."
+    ],
+    [
+      "Développement MERN",
+      "Je développe des applications web complètes, du modèle de données à l’interface React."
+    ],
+    [
+      "Développement mobile",
+      "Je crée des applications multiplateformes avec Flutter et Dart, connectées à des API REST."
+    ],
+    ["Agents IA", "J’intègre des modèles de langage dans des agents et des processus automatisés."],
+    [
+      "Conception logicielle",
+      "Je structure le code en modules réutilisables et je sépare les responsabilités de chaque composant."
+    ],
+    [
+      "Bases de données",
+      "Je modélise et interroge des bases de données relationnelles et documentaires."
+    ],
+    [
+      "DevOps et automatisation",
+      "Je configure les environnements de développement, la conteneurisation et les déploiements automatisés."
+    ]
+  ],
+  "skills": "Mes outils",
+  "categories": [
+    "Frontend",
+    "Backend",
+    "Mobile",
+    "Bases de données",
+    "IA et automatisation",
+    "Programmation",
+    "Génie logiciel",
+    "Outils et DevOps"
+  ],
+  "terms": {
+    "agents": "Développement d’agents IA",
+    "automation": "Automatisation",
+    "integration": "Intégration d’API",
+    "patterns": "Patrons de conception",
+    "oop": "Programmation orientée objet",
+    "mvc": "Architecture MVC",
+    "problem": "Résolution de problèmes",
+    "modular": "Architecture modulaire",
+    "clean": "Lisibilité du code",
+    "REST APIs": "API REST"
+  },
+  "explain": [
+    [
+      "Structurer le contenu des pages.",
+      "Adapter la mise en page à chaque écran.",
+      "Ajouter des interactions dans le navigateur.",
+      "Composer des interfaces à partir de composants.",
+      "Construire des mises en page avec une grille responsive.",
+      "Démarrer un serveur local et compiler le frontend."
+    ],
+    [
+      "Exécuter du JavaScript côté serveur.",
+      "Définir les routes et les traitements d’une API.",
+      "Relier les clients et le serveur avec HTTP.",
+      "Vérifier l’identité transmise avec chaque requête."
+    ],
+    [
+      "Créer des interfaces mobiles multiplateformes.",
+      "Décrire les widgets et la logique des applications Flutter."
+    ],
+    [
+      "Stocker des documents aux structures souples.",
+      "Relier utilisateurs, devoirs et réponses dans des tables.",
+      "Gérer et interroger des données relationnelles."
+    ],
+    [
+      "Construire des agents qui utilisent des outils pour accomplir une tâche.",
+      "Envoyer les réponses à un modèle pour assister la relecture.",
+      "Relier les appels à des services dans un flux visuel.",
+      "Déclencher des actions sur réception d’un événement.",
+      "Connecter des applications à des services tiers."
+    ],
+    [
+      "Écrire les interactions et le code serveur.",
+      "Automatiser des tâches avec des scripts.",
+      "Manipuler les structures de données et la mémoire.",
+      "Programmer des applications typées avec Flutter."
+    ],
+    [
+      "Réutiliser des solutions à des problèmes de conception courants.",
+      "Décrire les relations entre les objets et les acteurs.",
+      "Regrouper les données et les comportements dans des objets.",
+      "Séparer les données, la présentation et les contrôleurs.",
+      "Décomposer un problème et vérifier chaque étape."
+    ],
+    [
+      "Isoler une application et ses dépendances.",
+      "Orchestrer plusieurs services en local.",
+      "Suivre les modifications du code.",
+      "Collaborer sur les dépôts et les demandes de fusion.",
+      "Automatiser la compilation et le déploiement.",
+      "Écrire et déboguer le code.",
+      "Tester les requêtes HTTP d’une API."
+    ]
+  ],
+  "related": "Projet associé",
+  "projects": "Projets sélectionnés",
+  "more": "Découvrir le projet",
+  "source": "Code source",
+  "all": "Tous les projets",
+  "next": "Projet suivant",
+  "android": "Démo Android",
+  "video": "Présentation vidéo",
+  "live": "Voir la démo",
+  "overview": "Aperçu",
+  "problem": "Le problème",
+  "solution": "La solution",
+  "contribution": "Ma contribution",
+  "architecture": "Architecture",
+  "features": "Fonctionnalités",
+  "images": "Captures d’écran",
+  "zoom": "Agrandir la capture",
+  "previous": "Image précédente",
+  "following": "Image suivante",
+  "work": [
+    {
+      "type": "Application mobile · Équipe",
+      "description": "À Laâyoune, les couples peuvent comparer les salles de mariage, choisir leur menu et estimer leur budget en dirhams, en arabe ou en anglais.",
+      "problem": "Le prix d’un mariage dépend de la salle, du nombre d’invités et du menu. Un changement de dernière minute oblige à refaire les calculs.",
+      "solution": "Le nombre d’invités filtre les salles et actualise les frais du repas. Un récapitulatif détaille chaque dépense avant une simulation de paiement.",
+      "contribution": "J’ai participé en équipe à la conception et au développement de cette application Flutter bilingue. Cette version s’appuie sur le projet commun Monassebty.",
+      "architecture": "Les écrans Flutter s’adaptent au sens de lecture. La démo conserve les choix sur l’appareil, sans réservation ni paiement réel.",
+      "features": [
+        "Arabe et anglais",
+        "Comparaison des salles",
+        "Menus marocains",
+        "Budget détaillé en MAD"
+      ],
+      "captions": ["Choix du menu en arabe · démo Android et présentation bilingue"]
+    },
+    {
+      "type": "Application web et IA · Binôme",
+      "description": "Une plateforme où les enseignants créent des devoirs et relisent l’analyse de Gemini avant de transmettre leurs commentaires aux étudiants.",
+      "problem": "Les enseignants doivent suivre des réponses saisies en ligne et des copies PDF, puis donner un retour à chaque étudiant.",
+      "solution": "Les deux tableaux de bord regroupent les devoirs, les dépôts et les commentaires. L’enseignant vérifie les suggestions de l’IA et décide de la note finale.",
+      "contribution": "J’ai développé cette plateforme de fin d’études en binôme, de la remise des devoirs au parcours de correction assistée.",
+      "architecture": "React et Bootstrap communiquent avec une API Express sur Node.js. MySQL conserve les soumissions. Un webhook n8n appelle Gemini. Les estimations de l’IA ne prouvent pas une fraude.",
+      "features": [
+        "Accès par rôle avec JWT",
+        "Questions et fichiers PDF",
+        "Analyse assistée par IA",
+        "Suivi des corrections"
+      ],
+      "captions": [
+        "Tableau de bord enseignant · données de démonstration",
+        "Création d’un devoir · données de démonstration",
+        "Écran de connexion"
+      ]
+    },
+    {
+      "type": "Frontend · Intégration continue",
+      "description": "Une boutique de composants électroniques réalisée en TP avec React et Vite, avec vérification du build et publication automatisée sur GitHub Pages.",
+      "problem": "Comment vérifier qu’une modification compile avant de l’intégrer et publier la dernière version sans manipulation manuelle ?",
+      "solution": "Deux workflows GitHub Actions vérifient les changements et publient le dossier de production à chaque mise à jour de la branche principale.",
+      "contribution": "J’ai configuré la vérification des builds sur les demandes de fusion et le déploiement de l’application sur GitHub Pages.",
+      "architecture": "Les composants React gèrent le catalogue et le panier local. Vite adapte le chemin des ressources au dépôt GitHub. Le paiement est simulé.",
+      "features": [
+        "Catalogue par catégorie",
+        "Panier local",
+        "Compilation automatisée",
+        "Déploiement continu"
+      ],
+      "captions": ["Accueil de la boutique de démonstration"]
+    }
+  ],
+  "experience": "Mon parcours",
+  "support": "Stage en support informatique",
+  "it": "Stage au service informatique",
+  "dut": "DUT en conception et développement des logiciels",
+  "tasks": "Installation de postes Windows, configuration du réseau Ethernet et des imprimantes, maintenance des terminaux Datalogic Memor 10, inventaire et assistance aux utilisateurs.",
+  "repos": "dépôts publics",
+  "snapshot": "Dernière copie disponible",
+  "updated": "Mise à jour",
+  "stars": "étoiles",
+  "contact": "Créons quelque chose ensemble",
+  "fields": {
+    "name": "Nom complet",
+    "email": "Adresse e-mail",
+    "subject": "Objet",
+    "message": "Message"
+  },
+  "send": "Envoyer le message",
+  "openEmail": "Ouvrir ma messagerie",
+  "sending": "Envoi en cours…",
+  "direct": "Écrire par e-mail",
+  "status": {
+    "draft": "Envoyez le brouillon depuis votre messagerie. Si elle ne s’ouvre pas, écrivez-moi à",
+    "invalid": "Vérifiez les champs indiqués.",
+    "unavailable": "L’envoi est indisponible. Utilisez votre messagerie pour me contacter.",
+    "stored": "Votre message a été enregistré, mais la notification a échoué. Vous pouvez aussi m’écrire directement.",
+    "sent": "Merci, votre message a bien été envoyé.",
+    "limited": "Trop de tentatives. Réessayez plus tard ou écrivez-moi directement.",
+    "large": "Le message est trop long.",
+    "failed": "Envoi non confirmé. Vous pouvez m’écrire directement."
+  },
+  "errors": {
+    "name": "Indiquez votre nom (2 à 90 caractères).",
+    "email": "Indiquez une adresse e-mail valide.",
+    "subject": "Précisez l’objet (3 à 140 caractères).",
+    "message": "Écrivez un message de 10 à 4 000 caractères."
+  },
+  "top": "Retour en haut",
+  "missing": "Page introuvable"
+}
