@@ -1,6 +1,7 @@
 export const profile = {
   name: 'Walid Charoune',
   email: 'walid.charoune@gmail.com',
+  phone: '+212 6 79 69 02 26',
   github: 'https://github.com/walid-xr',
   linkedin: 'https://www.linkedin.com/in/walid-charoune-3a61a1361',
   city: 'Casablanca',

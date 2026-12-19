@@ -212,6 +212,7 @@
     "message": "Message"
   },
   "send": "Send message",
+  "deliveryNote": "FormSubmit emails me your message and contact details.",
   "openEmail": "Open email app",
   "sending": "Sending…",
   "direct": "Send an email",

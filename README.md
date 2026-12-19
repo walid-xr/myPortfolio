@@ -50,7 +50,7 @@ No credentials are needed to browse the site, download the CVs, use email links 
 | `GITHUB_REPOS` | Comma-separated repository names. Defaults to the three portfolio projects. |
 | `GITHUB_TOKEN` | Optional server-only token to raise the GitHub quota. Basic public access works anonymously. |
 | `VITE_API_URL` | Public backend origin without `/api`. Leave empty when using the local or Docker proxy. |
-| `VITE_CONTACT_MODE` | Use `mailto` to open a draft in the visitor’s email app. Leave empty to use Express. |
+| `VITE_CONTACT_MODE` | The Pages build selects `formsubmit`. Use `mailto` for drafts or leave empty for the Express API. |
 | `VITE_SITE_URL` | Final site origin without path. Set before building for canonical links, absolute Open Graph images, hreflang and sitemap locations. |
 | `COMPOSE_MONGODB_URI` | Optional database override for Compose. By default it uses the private MongoDB service. |
 
@@ -111,7 +111,13 @@ Every push to `main`, including edits on GitHub and merged pull requests, trigge
 
 The deployment step reads `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` from GitHub Actions repository secrets. The token needs Cloudflare Pages Edit permission on the hosting account. Keep both values out of the repository and client environment. See [Cloudflare’s CI guide](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/) for setup.
 
-The Pages build generates localized HTML, canonical links and a sitemap for [walidcharoune.pages.dev](https://walidcharoune.pages.dev/). A Pages Worker serves the selected public repositories at [the GitHub endpoint](https://walidcharoune.pages.dev/api/github). When the Worker returns a saved snapshot, the browser checks the public GitHub API for updated statistics. The contact form opens a draft for the visitor to send in their email app. This deployment stores no form submissions and needs no SMTP or database credentials.
+The Pages build generates localized HTML, canonical links and a sitemap for [walidcharoune.pages.dev](https://walidcharoune.pages.dev/). A Pages Worker serves the selected public repositories at [the GitHub endpoint](https://walidcharoune.pages.dev/api/github). When the Worker returns a saved snapshot, the browser checks the public GitHub API for updated statistics.
+
+### Contact on the live site
+
+The [contact form](https://walidcharoune.pages.dev/en#contact) sends JSON to the Pages Worker at `/api/contact`. The Worker checks the origin, limits request bodies to 16 KiB, validates the fields with the shared Zod schema and allows five attempts per IP per 15 minutes per Worker instance. It forwards the visitor's name, email, subject and message through [FormSubmit](https://formsubmit.co/documentation) with the visitor's email as the reply address. The Worker does not log message bodies or save them to MongoDB.
+
+The destination and tap-to-call number come from `client/src/config/profile.js`. After a destination or domain change, activate the form using the confirmation email and test delivery. The form only clears when the provider confirms acceptance. Otherwise the visitor can retry or use the email link.
 
 ### Optional full-stack deployment
 

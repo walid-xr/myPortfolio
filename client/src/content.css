@@ -506,6 +506,20 @@ footer a,
   font: 500 clamp(20px, 2.1vw, 42px) var(--display);
   letter-spacing: -0.04em;
 }
+.phone {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  margin-top: 10px;
+  gap: 10px;
+  font: 500 clamp(18px, 1.6vw, 28px) var(--display);
+  letter-spacing: -0.02em;
+}
+.phone svg,
+.phone:hover {
+  color: var(--lime);
+}
 #contact .socials {
   margin-bottom: 38px;
 }
@@ -536,6 +550,11 @@ form .trap {
 }
 form small {
   color: #ffa78e;
+}
+.delivery-note {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #b6b6bc;
 }
 form [role='status'] a {
   color: var(--lime);

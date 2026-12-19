@@ -238,6 +238,7 @@
     "message": "Message"
   },
   "send": "Envoyer le message",
+  "deliveryNote": "FormSubmit me transmet votre message et vos coordonnées par e-mail.",
   "openEmail": "Ouvrir ma messagerie",
   "sending": "Envoi en cours…",
   "direct": "Écrire par e-mail",

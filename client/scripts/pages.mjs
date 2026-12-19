@@ -3,13 +3,13 @@ import { build } from 'vite'
 
 process.env.VITE_SITE_URL = 'https://walidcharoune.pages.dev'
 process.env.VITE_API_URL = ''
-process.env.VITE_CONTACT_MODE = 'mailto'
+process.env.VITE_CONTACT_MODE = 'formsubmit'
 process.env.VITE_PUBLIC_GITHUB_FALLBACK = 'true'
 process.env.PAGES_CLEAN_URLS = 'true'
 await build()
 await import('./seo.mjs')
 
-// Bundle the public GitHub endpoint separately from the browser code.
+// Bundle the two Pages endpoints separately from the browser code.
 await build({
   configFile: false,
   publicDir: false,

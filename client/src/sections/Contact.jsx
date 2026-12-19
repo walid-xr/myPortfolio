@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowUp, ArrowUpRight, LoaderCircle } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, LoaderCircle, Phone } from 'lucide-react'
 import { Link } from 'react-router'
 import { profile } from '../config/profile'
 import { CV, Socials } from '../components/Controls'
 import { api } from './Github'
 const fields = { name: [2, 90], email: [3, 254], subject: [3, 140], message: [10, 4000] }
 const draftOnly = import.meta.env.VITE_CONTACT_MODE === 'mailto'
+const usesFormSubmit = import.meta.env.VITE_CONTACT_MODE === 'formsubmit'
 export default function Contact() {
   const { t, i18n } = useTranslation()
   const [state, set] = useState(''),
@@ -14,6 +15,7 @@ export default function Contact() {
     [url, mail] = useState('mailto:' + profile.email)
   async function submit(event) {
     event.preventDefault()
+    if (state === 'sending') return
     const form = event.currentTarget
     const data = Object.fromEntries(new FormData(form))
     const invalid = Object.keys(fields).filter(
@@ -44,7 +46,7 @@ export default function Contact() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept-Language': i18n.language },
         body: JSON.stringify(data),
-        signal: AbortSignal.timeout(20000),
+        signal: AbortSignal.timeout(usesFormSubmit ? 55000 : 20000),
       })
       const result = await response.json()
       if (response.ok && result.code === 'sent') {
@@ -73,10 +75,24 @@ export default function Contact() {
           <a href={'mailto:' + profile.email} className="email">
             {profile.email} <ArrowUpRight />
           </a>
+          <a className="phone" href={'tel:' + profile.phone.replaceAll(' ', '')}>
+            <Phone size={19} aria-hidden="true" />
+            <span dir="ltr">{profile.phone}</span>
+          </a>
           <Socials />
           <CV />
         </div>
-        <form noValidate onSubmit={submit}>
+        <form
+          noValidate
+          onSubmit={submit}
+          onInput={(event) => {
+            if (state === 'invalid') validate(errors.filter((name) => name !== event.target.name))
+            else if (state && state !== 'sending') {
+              set('')
+              validate([])
+            }
+          }}
+        >
           <input
             name="website"
             className="trap"
@@ -94,6 +110,7 @@ export default function Contact() {
                   name={k}
                   autoComplete={['email', 'name'].includes(k) ? k : 'off'}
                   required
+                  readOnly={state === 'sending'}
                   minLength={min}
                   maxLength={max}
                   type={k === 'email' ? 'email' : undefined}
@@ -105,6 +122,7 @@ export default function Contact() {
               </label>
             )
           })}
+          {usesFormSubmit && <p className="delivery-note">{t('deliveryNote')}</p>}
           <button type="submit" className="btn primary magnetic" disabled={state === 'sending'}>
             {state === 'sending' ? (
               <>
